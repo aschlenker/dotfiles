@@ -33,4 +33,4 @@ jobs:
               run: shfmt -l -d includes/* bootstrap config/zsh/.solanum config/zsh/.zshrc config/bash/*
 
             - name: Run ShellCheck
-              run: shellcheck -x -s bash -o all includes bootstrap config/zsh/.* config/bash/*
+              run: shellcheck -x -s bash -o all includes/* bootstrap config/zsh/.* config/bash/*
