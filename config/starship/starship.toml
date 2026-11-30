@@ -1,0 +1,104 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+# https://starship.rs/config
+# https://starship.rs/presets/no-empty-icons
+# https://starship.rs/presets/nerd-font
+# https://www.nerdfonts.com/cheat-sheet
+
+add_newline = false
+format = "$all"
+
+[palettes.solanum]
+text_light = "#dbdee3"
+text = "#bbbec3"
+text_dark = "#9c9fa3"
+subtext_light = "#83868b"
+subtext = "#727579"
+subtext_dark = "#616368"
+surface_light = "#464e5a"
+surface = "#3b434f"
+surface_dark = "#313844"
+overlay_light = "#26292f"
+overlay = "#21242a"
+overlay_dark = "#1c1f25"
+background_light = "#13161b"
+background = "#101215"
+background_dark = "#0c0d0f"
+red = "#f08e8e"
+orange = "#eaa55e"
+yellow = "#b4d37b"
+green = "#83ca85"
+cyan = "#3dc6b1"
+blue = "#81aefa"
+purple = "#ba9cef"
+magenta = "#e18fc6"
+accent = "#81aefa"
+selection = "#32415a"
+
+[character]
+success_symbol = "[](bold green)"
+error_symbol = "[](bold red)"
+
+[directory]
+style = "bold blue"
+truncation_length = 4
+truncation_symbol = '…/'
+read_only = " 󰌾"
+
+[git_branch]
+symbol = " "
+
+[git_commit]
+tag_symbol = '  '
+
+[container]
+style = 'bold red'
+format = '[\[$name\]]($style) '
+
+[docker_context]
+symbol = " "
+
+[package]
+style = "bold yellow"
+format = '(is [$symbol$version]($style) )'
+symbol = "󰏗 "
+
+[nodejs]
+style = "bold green"
+format = '(via [$symbol($version )]($style))'
+symbol = " "
+
+[python]
+style = "bold yellow"
+format = '(via [${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style))'
+symbol = " "
+
+[lua]
+style = 'bold blue'
+format = '(via [$symbol($version )]($style))'
+symbol = " "
+
+[swift]
+style = 'bold red'
+format = '(via [$symbol($version )]($style))'
+symbol = " "
+
+[java]
+style = "bold bright-white"
+format = "(via [$symbol($version )]($style))"
+symbol = " "
+
+[c]
+style = 'bold blue'
+format = "(via [$symbol($version(-$name) )]($style))"
+symbol = " "
+
+[cpp]
+style = 'bold blue'
+format = "(via [$symbol($version(-$name) )]($style))"
+symbol = " "
+
+[golang]
+style = 'bold cyan'
+format = '(via [$symbol($version )]($style))'
+symbol = " "

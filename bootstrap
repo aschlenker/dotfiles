@@ -1,0 +1,471 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC2312,SC2154
+
+help() {
+	log_text "Bootstrap"
+	log_text ""
+	log_text "Usage:"
+	log_text "	bootstrap			Bootstrap"
+	log_text ""
+	log_text "	bootstrap git			Bootstrap git"
+	log_text "	bootstrap managers		Bootstrap managers"
+	log_text "	bootstrap dotfiles		Bootstrap dotfiles"
+	log_text "	bootstrap tools			Bootstrap tools"
+	log_text "	bootstrap apps			Bootstrap apps"
+	log_text ""
+	log_text "	bootstrap help			Show help"
+}
+
+main() {
+	local command="$1"
+	case "${command}" in
+	git)
+		run_category bootstrap_git
+		;;
+	managers)
+		run_category bootstrap_managers
+		;;
+	dotfiles)
+		run_category bootstrap_dotfiles
+		;;
+	tools)
+		run_category bootstrap_tools
+		;;
+	apps)
+		run_category bootstrap_apps
+		;;
+	help | -h | --help)
+		help
+		;;
+	*)
+		while true; do
+			printf '%bExecute all bootstrap categories (y/n):%b ' "${yellow}" "${clear}"
+			local answer
+			if ! read -r answer 2>/dev/null; then
+				log_error "No input received!"
+				exit 1
+			fi
+			case "${answer}" in
+			[Yy]*)
+				run_category bootstrap_git bootstrap_managers bootstrap_dotfiles bootstrap_tools bootstrap_apps
+				return $?
+				;;
+			[Nn]*)
+				exit 0
+				;;
+			*)
+				log_error "Please answer yes or no."
+				;;
+			esac
+		done
+		;;
+	esac
+}
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P) || exit 1
+
+original_pwd=$(pwd)
+
+red="\033[0;31m"
+green="\033[0;32m"
+yellow="\033[01;33m"
+clear="\033[0m"
+
+log_text() {
+	local text="$1"
+	echo -e "${clear}${text}${clear}"
+}
+
+log_info() {
+	local text="$1"
+	echo -e "${green}${text}${clear}"
+}
+
+log_warn() {
+	local text="$1"
+	echo -e "${yellow}${text}${clear}"
+}
+
+log_error() {
+	local text="$1"
+	echo -e "${red}${text}${clear}"
+}
+
+log_h1() {
+	local text="$1"
+	log_info ""
+	log_info "============================================================"
+	log_info "${text}"
+	log_info "============================================================"
+	log_info ""
+}
+
+log_h2() {
+	local text="$1"
+	log_info "===> ${text}"
+}
+
+log_h3() {
+	local text="$1"
+	log_info "---> ${text}"
+}
+
+require_command() {
+	local name
+	for name in "$@"; do
+		if ! command -v "${name}" >/dev/null 2>&1; then
+			log_error "Missing ${name} executable!"
+			exit 1
+		fi
+	done
+}
+
+run_category() (
+	set -Eeo pipefail
+	trap 'log_error "Command failed (status ${?}): ${BASH_COMMAND}"' ERR
+
+	local category
+	for category in "$@"; do
+		"${category}"
+	done
+)
+
+is_linux=false
+is_bazzite=false
+is_fedora=false
+is_macos=false
+
+case $(uname -s) in
+Linux)
+	is_linux=true
+
+	case $(grep -oP '(?<=^ID=).+' /etc/os-release | tr -d '"') in
+	bazzite)
+		is_bazzite=true
+		;;
+	fedora)
+		is_fedora=true
+		;;
+	*) ;;
+	esac
+	;;
+Darwin)
+	is_macos=true
+	;;
+*) ;;
+esac
+
+create_symlink() {
+	local origin="${root}/config/$1"
+	local target="${HOME}/$2"
+
+	if [[ -L "${target}" ]] && [[ "$(readlink "${target}")" = "${origin}" ]]; then
+		log_info "Symlink for ${target} is already up to date."
+		return 0
+	fi
+
+	log_info "Creating symlink for ${target}"
+
+	if [[ -L "${target}" ]]; then
+		log_warn "Symlink in ${target} points elsewhere! Removing symlink."
+		rm "${target}"
+	fi
+
+	if [[ -e "${target}" ]]; then
+		local timestamp
+		timestamp="$(date +%Y%m%d-%H%M%S)"
+		local backup="${target}.bootstrap_backup.${timestamp}"
+		local suffix=1
+		while [[ -e "${backup}" ]]; do
+			backup="${target}.bootstrap_backup.${timestamp}-${suffix}"
+			suffix=$((suffix + 1))
+		done
+
+		log_warn "File in ${target} already exists! Creating backup at ${backup}."
+		mv "${target}" "${backup}"
+	fi
+
+	ln -s "${origin}" "${target}"
+}
+
+conda_sourced=false
+
+source_conda() {
+	local conda_sh="${HOME}/.miniconda/etc/profile.d/conda.sh"
+
+	if [[ "${conda_sourced}" = true ]]; then
+		return 0
+	fi
+
+	if [[ ! -s "${conda_sh}" ]]; then
+		return 0
+	fi
+
+	log_h3 "Sourcing Miniconda environment"
+	# shellcheck source=/dev/null
+	. "${conda_sh}"
+	conda_sourced=true
+}
+
+conda_available() {
+	local conda_exe="${HOME}/.miniconda/bin/conda"
+
+	[[ -x "${conda_exe}" ]] && "${conda_exe}" --version >/dev/null 2>&1
+}
+
+bootstrap_git() {
+	log_h1 "Bootstrap git"
+	require_command git
+
+	log_h2 "Setting git config"
+	git config --global user.name "Anna-Lena Schlenker"
+	git config --global user.email "64250434+aschlenker@users.noreply.github.com"
+
+	git config --global core.editor "code -w"
+
+	if [[ "${is_bazzite}" = true || "${is_fedora}" = true ]]; then
+		log_h2 "Setting up git credential helpers"
+		git config --global --unset-all credential.helper
+		git config --global --add credential.helper "cache --timeout 21600" # six hours
+		git config --global --add credential.helper /usr/libexec/git-core/git-credential-libsecret
+		git config --global --add credential.helper oauth
+	fi
+}
+
+bootstrap_managers() {
+	log_h1 "Bootstrap managers"
+	require_command git curl
+
+	log_h2 "Installing Zinit"
+	local zinit_dir="${HOME}/.zinit/bin/"
+	local zinit_repo="https://github.com/zdharma-continuum/zinit.git"
+	if [[ ! -d "${zinit_dir}" ]]; then
+		git clone "${zinit_repo}" "${zinit_dir}"
+	else
+		cd "${zinit_dir}"
+		git pull --rebase origin
+		cd "${original_pwd}"
+	fi
+
+	if [[ "${is_macos}" = true ]]; then
+		if ! command -v brew >/dev/null 2>&1; then
+			log_h2 "Installing Homebrew"
+			/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+		fi
+
+		if command -v brew >/dev/null 2>&1; then
+			log_h2 "Updating Homebrew"
+			brew update || log_warn "Homebrew update failed."
+		fi
+	fi
+
+	if [[ ! -s "${HOME}/.nvm/nvm.sh" ]]; then
+		log_h2 "Installing Node Version Manager"
+		PROFILE=/dev/null bash -e -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash'
+	fi
+
+	source_conda
+
+	# shellcheck disable=SC2310
+	if ! conda_available; then
+		log_h2 "Installing Miniconda"
+
+		local platform
+		platform="$(uname -s):$(uname -m)"
+		local miniconda_url=""
+		case "${platform}" in
+		Linux:x86_64)
+			miniconda_url="https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh"
+			;;
+		Linux:aarch64 | Linux:arm64)
+			miniconda_url="https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh"
+			;;
+		Darwin:x86_64)
+			miniconda_url="https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh"
+			;;
+		Darwin:arm64)
+			miniconda_url="https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh"
+			;;
+		*)
+			log_warn "Unsupported platform for Miniconda: ${platform}"
+			;;
+		esac
+
+		if [[ -n "${miniconda_url}" ]]; then
+			local miniconda_installer="${HOME}/miniconda.sh"
+			curl --fail --location "${miniconda_url}" --output "${miniconda_installer}"
+			bash "${miniconda_installer}" -u -b -p "${HOME}/.miniconda"
+			rm -f "${miniconda_installer}"
+		fi
+
+		source_conda
+	fi
+
+	# shellcheck disable=SC2310
+	if conda_available; then
+		log_h2 "Configuring Miniconda"
+		conda config --set changeps1 false
+
+		log_h2 "Updating Miniconda"
+		conda update --all -y || log_warn "Miniconda update failed."
+	fi
+
+	if ! command -v rustup >/dev/null 2>&1; then
+		log_h2 "Installing RustUp"
+		curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | sh
+	fi
+
+	if command -v rustup >/dev/null 2>&1; then
+		log_h2 "Updating RustUp"
+		rustup update || log_warn "RustUp update failed."
+	fi
+}
+
+bootstrap_dotfiles() {
+	log_h1 "Bootstrap dotfiles"
+
+	log_h2 "Configuring Zsh"
+	create_symlink zsh/.highlights .highlights
+	create_symlink zsh/.hushlogin .hushlogin
+	create_symlink zsh/.solanum .solanum
+	create_symlink zsh/.zshrc .zshrc
+
+	if [[ "${is_linux}" = true ]]; then
+		log_h2 "Configuring Bash"
+		mkdir -p "${HOME}/.bashrc.d/"
+		create_symlink bash/prompt .bashrc.d/prompt
+	fi
+
+	log_h2 "Configuring Vivid"
+	mkdir -p "${HOME}/.config/vivid/themes/"
+	create_symlink vivid/solanum.yml .config/vivid/themes/solanum.yml
+
+	log_h2 "Configuring Starship"
+	create_symlink starship/starship.toml .config/starship.toml
+
+	log_h2 "Configuring shell templates"
+	mkdir -p "${HOME}/.config/templates"
+	create_symlink templates/.editorconfig .config/templates/.editorconfig
+	create_symlink templates/.gitignore .config/templates/.gitignore
+
+	log_h2 "Configuring Alacritty"
+	mkdir -p "${HOME}/.config/alacritty"
+	create_symlink alacritty/alacritty.toml .config/alacritty/alacritty.toml
+	if [[ "$(hostname -s)" == "Anna-Lenas-MacBook-Air" ]]; then
+		create_symlink alacritty/macbookair.toml .config/alacritty/local.toml
+	fi
+	if [[ "$(hostname -s)" == "m4mini" ]]; then
+		create_symlink alacritty/macmini.toml .config/alacritty/local.toml
+	fi
+	if [[ "$(hostname -s)" == "Anna-Lenas-MacBook-Pro" ]]; then
+		create_symlink alacritty/macbookpro.toml .config/alacritty/local.toml
+	fi
+
+	log_h2 "Configuring VSCode"
+	if [[ "${is_linux}" = true ]]; then
+		mkdir -p "${HOME}/.config/Code/User/"
+		create_symlink vscode/settings.json .config/Code/User/settings.json
+		create_symlink vscode/keybindings.json .config/Code/User/keybindings.json
+		create_symlink vscode/chatLanguageModels.json .config/Code/User/chatLanguageModels.json
+		create_symlink vscode/css/pretty-ts-errors-hack.css .config/pretty-ts-errors-hack.css
+		create_symlink vscode/css/pretty-ts-errors-solanum.css .config/pretty-ts-errors-solanum.css
+	fi
+	if [[ "${is_macos}" = true ]]; then
+		mkdir -p "${HOME}/Library/Application Support/Code/User/"
+		create_symlink vscode/settings.json "Library/Application Support/Code/User/settings.json"
+		create_symlink vscode/keybindings.json "Library/Application Support/Code/User/keybindings.json"
+		create_symlink vscode/chatLanguageModels.json "Library/Application Support/Code/User/chatLanguageModels.json"
+		create_symlink vscode/css/pretty-ts-errors-hack.css .config/pretty-ts-errors-hack.css
+		create_symlink vscode/css/pretty-ts-errors-solanum.css .config/pretty-ts-errors-solanum.css
+	fi
+}
+
+bootstrap_tools() {
+	log_h1 "Bootstrap tools"
+
+	if [[ "${is_macos}" = true ]]; then
+		if command -v curl >/dev/null 2>&1; then
+			log_h2 "Installing iTerm2 shell integration"
+
+			local iterm_script
+			if ! iterm_script="$(mktemp "${HOME}/.iterm2.zsh.XXXXXX")"; then
+				log_warn "Could not create temporary file for iTerm2 shell integration."
+			elif curl -fsSL https://iterm2.com/shell_integration/zsh -o "${iterm_script}"; then
+				mv "${iterm_script}" "${HOME}/.iterm2.zsh"
+			else
+				rm -f "${iterm_script}"
+				log_warn "Failed to download iTerm2 shell integration."
+			fi
+		else
+			log_warn "curl not found; skipping iTerm2 shell integration."
+		fi
+
+		if [[ -x /opt/homebrew/bin/brew ]]; then
+			log_h2 "Sourcing Homebrew environment"
+			eval "$(/opt/homebrew/bin/brew shellenv)"
+		fi
+	fi
+
+	if [[ "${is_linux}" = true ]] && [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+		log_h2 "Sourcing Homebrew environment"
+		eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+	fi
+
+	if command -v brew >/dev/null 2>&1; then
+		source "${root}/includes/homebrew"
+
+		log_h2 "Installing Homebrew tools"
+		homebrew_tools
+
+		log_h2 "Installing Homebrew fonts"
+		homebrew_fonts
+	else
+		log_warn "Missing brew executable!"
+	fi
+}
+
+add_enpass_repository() {
+	log_h2 "Adding Enpass repository"
+	sudo dnf config-manager addrepo \
+		--overwrite \
+		--from-repofile=https://yum.enpass.io/enpass-yum.repo
+}
+
+install_flatpaks() {
+	log_h2 "Installing Flatpaks"
+	source "${root}/includes/flatpak"
+	flatpak_install
+}
+
+bootstrap_apps() {
+	log_h1 "Bootstrap apps"
+
+	if [[ "${is_bazzite}" = true ]]; then
+		require_command sudo dnf flatpak rpm-ostree
+
+		add_enpass_repository
+		log_h2 "Installing Enpass"
+		# rpm-ostree runs without sudo by design
+		rpm-ostree install -y --idempotent enpass
+
+		install_flatpaks
+	fi
+
+	if [[ "${is_fedora}" = true ]]; then
+		require_command sudo dnf flatpak
+
+		add_enpass_repository
+		log_h2 "Installing Enpass"
+		sudo dnf install -y enpass
+
+		install_flatpaks
+	fi
+
+	if command -v code >/dev/null 2>&1; then
+		log_h2 "Installing VSCode extensions"
+		source "${root}/includes/code"
+		code_extension
+	fi
+}
+
+main "$@"

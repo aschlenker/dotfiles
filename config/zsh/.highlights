@@ -1,0 +1,75 @@
+#!/usr/bin/env zsh
+# shellcheck shell=bash
+# shellcheck disable=SC2034
+
+# Solanum
+# zsh-syntax-highlighting
+
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern)
+typeset -gA ZSH_HIGHLIGHT_STYLES
+
+## General
+### Diffs
+### Markup
+## Classes
+## Comments
+ZSH_HIGHLIGHT_STYLES[comment]="fg=#727579"
+## Constants
+## Entitites
+## Functions/methods
+ZSH_HIGHLIGHT_STYLES[alias]="fg=#83ca85"
+ZSH_HIGHLIGHT_STYLES[suffix-alias]="fg=#83ca85"
+ZSH_HIGHLIGHT_STYLES[global-alias]="fg=#83ca85"
+ZSH_HIGHLIGHT_STYLES[function]="fg=#83ca85"
+ZSH_HIGHLIGHT_STYLES[command]="fg=#83ca85"
+ZSH_HIGHLIGHT_STYLES[precommand]="fg=#83ca85,italic"
+ZSH_HIGHLIGHT_STYLES[autodirectory]="fg=#eaa55e,italic"
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=#eaa55e"
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=#eaa55e"
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument]="fg=#ba9cef"
+## Keywords
+## Built ins
+ZSH_HIGHLIGHT_STYLES[builtin]="fg=#83ca85"
+ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=#83ca85"
+ZSH_HIGHLIGHT_STYLES[hashed-command]="fg=#83ca85"
+## Punctuation
+ZSH_HIGHLIGHT_STYLES[commandseparator]="fg=#f08e8e"
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter-unquoted]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]="fg=#f08e8e"
+ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]="fg=#f08e8e"
+ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]="fg=#f08e8e"
+## Serializable / Configuration Languages
+## Storage
+## Strings
+ZSH_HIGHLIGHT_STYLES[command-substitution-quoted]="fg=#b4d37b"
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter-quoted]="fg=#b4d37b"
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=#b4d37b"
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument-unclosed]="fg=#3dc6b1"
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=#b4d37b"
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument-unclosed]="fg=#3dc6b1"
+ZSH_HIGHLIGHT_STYLES[rc-quote]="fg=#b4d37b"
+## Variables
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument-unclosed]="fg=#3dc6b1"
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[assign]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[named-fd]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[numeric-fd]="fg=#81aefa"
+## No category relevant in spec
+ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=#3dc6b1"
+ZSH_HIGHLIGHT_STYLES[path]="fg=#81aefa,underline"
+ZSH_HIGHLIGHT_STYLES[path_pathseparator]="fg=#81aefa,underline"
+ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=#81aefa,underline"
+ZSH_HIGHLIGHT_STYLES[path_prefix_pathseparator]="fg=#81aefa,underline"
+ZSH_HIGHLIGHT_STYLES[globbing]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[history-expansion]="fg=#ba9cef"
+#ZSH_HIGHLIGHT_STYLES[command-substitution]="fg=?"
+#ZSH_HIGHLIGHT_STYLES[command-substitution-unquoted]="fg=?"
+#ZSH_HIGHLIGHT_STYLES[process-substitution]="fg=?"
+#ZSH_HIGHLIGHT_STYLES[arithmetic-expansion]="fg=?"
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument-unclosed]="fg=#3dc6b1"
+ZSH_HIGHLIGHT_STYLES[redirection]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[arg0]="fg=#81aefa"
+ZSH_HIGHLIGHT_STYLES[default]="fg=#81aefa"

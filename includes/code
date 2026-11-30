@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+code_extension() {
+	local extensions=(
+		pkief.material-icon-theme
+
+		EditorConfig.EditorConfig
+		esbenp.prettier-vscode
+		gurumukhi.selected-lines-count
+		tyriar.sort-lines
+
+		redhat.vscode-yaml
+		tamasfe.even-better-toml
+		unifiedjs.vscode-mdx
+		astro-build.astro-vscode
+		ms-python.python
+		golang.go
+		mechatroner.rainbow-csv
+		nefrob.vscode-just-syntax
+
+		streetsidesoftware.code-spell-checker
+		usernamehw.errorlens
+		yoavbls.pretty-ts-errors
+		be5invis.vscode-custom-css
+
+		formulahendry.auto-close-tag
+		formulahendry.auto-rename-tag
+		fractalbrew.backticks
+
+		vscjava.vscode-java-pack
+		angluswang.freemarker-syntax
+		orcateam.auto-close-ftl-tag
+		samuel-weinhardt.vscode-jsp-lang
+		lucapark.jsp-taglib-intellisense
+
+		jgclark.vscode-todo-highlight
+
+		burkeholland.simple-react-snippets
+
+		ollama.ollama
+	)
+
+	local extension
+	for extension in "${extensions[@]}"; do
+		code --install-extension "${extension}"
+	done
+}

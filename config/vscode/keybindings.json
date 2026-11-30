@@ -1,0 +1,55 @@
+[
+	// Disable
+	{
+		"key": "tab",
+		"command": "-editor.action.inlineSuggest.commit",
+		"when": "inlineSuggestionHasIndentationLessThanTabSize && inlineSuggestionVisible && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible || cursorAtInlineEdit && inlineEditIsVisible && !editor.hasSelection && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible || inlineEditIsVisible && inlineSuggestionHasIndentationLessThanTabSize && inlineSuggestionVisible && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible || cursorAtInlineEdit && inlineEditIsVisible && inlineSuggestionVisible && !editor.hasSelection && !editorHoverFocused && !editorTabMovesFocus && !suggestWidgetVisible"
+	},
+	// Navigation
+	{
+		"key": "shift+enter",
+		"command": "cursorEnd",
+		"when": "editorTextFocus && !inlineSuggestionVisible"
+	},
+	// Autocomplete
+	{
+		"key": "shift+enter",
+		"command": "editor.action.inlineSuggest.acceptNextWord",
+		"when": "editorTextFocus && inlineSuggestionVisible && !editorReadonly"
+	},
+	{
+		"key": "tab",
+		"command": "selectNextSuggestion",
+		"when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion"
+	},
+	{
+		"key": "shift+tab",
+		"command": "selectPrevSuggestion",
+		"when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion"
+	},
+	// Snippets
+	{
+		"key": "shift+cmd+l",
+		"command": "editor.action.insertSnippet",
+		"when": "editorTextFocus && (editorLangId == 'javascript' || editorLangId == 'javascriptreact' || editorLangId == 'typescript' || editorLangId == 'typescriptreact')",
+		"args": {
+			"snippet": "console.log(${TM_SELECTED_TEXT}$1);"
+		}
+	},
+	{
+		"key": "shift+cmd+l",
+		"command": "editor.action.insertSnippet",
+		"when": "editorTextFocus && (editorLangId == 'css' || editorLangId == 'scss')",
+		"args": {
+			"snippet": "background-color: ${TM_SELECTED_TEXT}$1;"
+		}
+	},
+	{
+		"key": "shift+cmd+l",
+		"command": "editor.action.insertSnippet",
+		"when": "editorTextFocus && (editorLangId == 'html' || editorLangId == 'ftl' || editorLangId == 'jsp')",
+		"args": {
+			"snippet": "<div>${TM_SELECTED_TEXT}$1</div>"
+		}
+	}
+]

@@ -1,0 +1,96 @@
+colors:
+    text_light: dbdee3
+    text: bbbec3
+    text_dark: 9c9fa3
+    subtext_light: 83868b
+    subtext: "727579"
+    subtext_dark: "616368"
+    surface_light: 464e5a
+    surface: 3b434f
+    surface_dark: "313844"
+    overlay_light: 26292f
+    overlay: 21242a
+    overlay_dark: 1c1f25
+    background_light: 13161b
+    background: "101215"
+    background_dark: 0c0d0f
+    red: f08e8e
+    orange: eaa55e
+    yellow: b4d37b
+    green: 83ca85
+    cyan: 3dc6b1
+    blue: 81aefa
+    purple: ba9cef
+    magenta: e18fc6
+core:
+    normal_text: {}
+    regular_file: {}
+    reset_to_normal: {}
+    directory:
+        foreground: blue
+    symlink:
+        foreground: purple
+    multi_hard_link: {}
+    fifo:
+        foreground: background
+        background: blue
+    socket:
+        foreground: background
+        background: purple
+    door:
+        foreground: background
+        background: purple
+    block_device:
+        foreground: cyan
+        background: overlay
+    character_device:
+        foreground: purple
+        background: overlay
+    broken_symlink:
+        foreground: background
+        background: red
+    missing_symlink_target:
+        foreground: background
+        background: red
+    setuid: {}
+    setgid: {}
+    file_with_capability: {}
+    sticky_other_writable: {}
+    other_writable: {}
+    sticky: {}
+    executable_file:
+        foreground: red
+        font-style: bold
+text:
+    special:
+        foreground: background
+        background: yellow
+    todo:
+        font-style: bold
+    licenses:
+        foreground: subtext
+    configuration:
+        foreground: yellow
+    other:
+        foreground: yellow
+markup:
+    foreground: yellow
+programming:
+    source:
+        foreground: green
+    tooling:
+        foreground: green
+        continuous-integration:
+            foreground: green
+media:
+    foreground: purple
+office:
+    foreground: red
+archives:
+    foreground: cyan
+    font-style: underline
+executable:
+    foreground: red
+    font-style: bold
+unimportant:
+    foreground: subtext

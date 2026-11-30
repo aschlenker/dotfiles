@@ -1,0 +1,262 @@
+{
+	// Workbench
+	"workbench.startupEditor": "newUntitledFile",
+	"workbench.colorTheme": "Solanum",
+	"workbench.iconTheme": "material-icon-theme",
+
+	// Window
+	"window.titleBarStyle": "custom",
+	"window.menuStyle": "native",
+	"debug.toolBarLocation": "docked",
+
+	// Themes
+	"terminal.integrated.minimumContrastRatio": 1,
+	"material-icon-theme.hidesExplorerArrows": true,
+	"material-icon-theme.rootFolders.color": "#83868c",
+	"material-icon-theme.folders.color": "#83868c",
+	"material-icon-theme.files.color": "#9b9fa5",
+	"material-icon-theme.activeIconPack": "react",
+	"material-icon-theme.saturation": 0.75,
+
+	// Explorer
+	"explorer.autoReveal": "focusNoScroll",
+	"explorer.compactFolders": false,
+	"workbench.list.horizontalScrolling": true,
+	"workbench.tree.indent": 12,
+	"workbench.tree.stickyScrollMaxItemCount": 999,
+
+	// Font
+	"editor.fontFamily": "'Lilex Nerd Font', monospace",
+	"editor.fontSize": 14,
+	"editor.fontWeight": "400",
+	"editor.fontLigatures": true,
+
+	// Editor
+	"editor.cursorBlinking": "solid",
+	"editor.linkedEditing": true,
+	"editor.scrollbar.vertical": "visible",
+	"editor.scrollbar.horizontal": "visible",
+	"editor.minimap.showSlider": "always",
+	"editor.stickyScroll.maxLineCount": 20,
+	"editor.lightbulb.enabled": "off",
+	"editor.inlineSuggest.enabled": false,
+
+	// Indentation
+	"editor.detectIndentation": false,
+	"editor.insertSpaces": false,
+	"editor.tabSize": 4,
+
+	// Git
+	"git.autofetch": true,
+	"git.blame.editorDecoration.enabled": false,
+	"git.blame.statusBarItem.enabled": true,
+
+	// Autocomplete
+	"editor.quickSuggestionsDelay": 0,
+	"editor.suggestSelection": "first",
+	"editor.snippetSuggestions": "bottom",
+
+	// Copilot
+	"chat.viewSessions.orientation": "stacked",
+	"chat.byokUtilityModelDefault": "mainAgent",
+	"inlineChat.affordance": "off",
+
+	// Terminal
+	"terminal.integrated.cursorStyle": "underline",
+	"terminal.integrated.cursorStyleInactive": "none",
+	"terminal.integrated.tabs.title": "${sequence}",
+	"terminal.integrated.defaultProfile.linux": "zsh",
+	"terminal.integrated.enablePersistentSessions": false,
+	"terminal.external.osxExec": "iTerm.app",
+	"terminal.external.linuxExec": "konsole",
+
+	// Clipboard
+	"editor.emptySelectionClipboard": false,
+
+	// Files
+	"editor.trimAutoWhitespace": true,
+	"editor.renderFinalNewline": "dimmed",
+	"files.trimTrailingWhitespace": true,
+	"files.trimFinalNewlines": true,
+	"files.insertFinalNewline": true,
+	"files.autoSave": "onFocusChange",
+
+	// Search
+	"search.exclude": {
+		"**/.git": true,
+		"**/.gitignore": true,
+		"**/.DS_Store": true,
+		"**/node_modules": true,
+		"**/package-lock.json": true,
+		"**/pnpm-lock.yaml": true,
+		"**/yarn.lock": true
+	},
+
+	// Test
+	// "editor.semanticHighlighting.enabled": false,
+	// "editor.bracketPairColorization.enabled": false,
+	// "terminal.integrated.initialHint": false,
+	// "editor.rulers": [80, 120],
+
+	// Temporary
+	"editor.stickyScroll.enabled": false, // bug #204193
+	"workbench.tree.enableStickyScroll": false, // for consistency
+	"terminal.integrated.stickyScroll.enabled": false, // for consistency
+
+	// Languages
+	"[html]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[css]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[scss]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[javascriptreact]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[typescriptreact]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[json]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[jsonl]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[jsonc]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[markdown]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[yaml]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[python]": {
+		// Lilex has issues with ligatures in python magic functions
+		"editor.fontLigatures": false
+	},
+	"[just]": {
+		"editor.defaultFormatter": "nefrob.vscode-just-syntax"
+	},
+
+	// Plugins
+	"gitlens.defaultGravatarsStyle": "mp",
+	"python.analysis.typeCheckingMode": "standard",
+	"vscode_custom_css.imports": [
+		"file://${userHome}/.config/pretty-ts-errors-hack.css",
+		"file://${userHome}/.config/pretty-ts-errors-solanum.css"
+	],
+	"auto-close-tag.insertSpaceBeforeSelfClosingTag": true,
+	"auto-close-tag.activationOnLanguage": [
+		"xml",
+		"markdown",
+		"javascript",
+		"javascriptreact",
+		"typescript",
+		"typescriptreact",
+		"vue"
+	],
+	"auto-rename-tag.activationOnLanguage": [
+		"xml",
+		"markdown",
+		"javascript",
+		"javascriptreact",
+		"typescript",
+		"typescriptreact",
+		"vue"
+	],
+	"todohighlight.include": [
+		"**/*.js",
+		"**/*.jsx",
+		"**/*.ts",
+		"**/*.tsx",
+		"**/*.html",
+		"**/*.css",
+		"**/*.scss",
+		"**/*.md",
+		"**/*.mdx",
+		"**/*.txt",
+		"**/*.go",
+		"**/*.rs",
+		"**/*.sh",
+		"**/*.zsh",
+		"**/*.c",
+		"**/*.cpp",
+		"**/*.h",
+		"**/*.hpp",
+		"**/*.toml",
+		"**/*.yaml",
+		"**/*.yml"
+	],
+	"todohighlight.keywords": [
+		{
+			"text": "XXX:",
+			"color": "#0f1216",
+			"backgroundColor": "#f08e8e"
+		},
+		{
+			"text": "WARNING:",
+			"color": "#0f1216",
+			"backgroundColor": "#f08e8e"
+		},
+		{
+			"text": "BUG:",
+			"color": "#0f1216",
+			"backgroundColor": "#f08e8e"
+		},
+		{
+			"text": "HACK:",
+			"color": "#0f1216",
+			"backgroundColor": "#eaa55e"
+		},
+		{
+			"text": "FIXME:",
+			"color": "#0f1216",
+			"backgroundColor": "#eaa55e"
+		},
+		{
+			"text": "OPTIMIZE:",
+			"color": "#0f1216",
+			"backgroundColor": "#eaa55e"
+		},
+		{
+			"text": "TODO:",
+			"color": "#0f1216",
+			"backgroundColor": "#81aefa"
+		},
+		{
+			"text": "NOTE:",
+			"color": "#0f1216",
+			"backgroundColor": "#babec4"
+		},
+		{
+			"text": "IMPORTANT:",
+			"color": "#0f1216",
+			"backgroundColor": "#babec4"
+		},
+		{
+			"text": "UNDONE:",
+			"color": "#0f1216",
+			"backgroundColor": "#babec4"
+		},
+		{
+			"text": "START:",
+			"color": "#0f1216",
+			"backgroundColor": "#babec4"
+		},
+		{
+			"text": "END:",
+			"color": "#0f1216",
+			"backgroundColor": "#babec4"
+		}
+	]
+}

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+homebrew_tools() {
+	local packages=(
+		bash
+		zsh
+		git
+		git-absorb
+		wget
+		curl
+		vivid
+		starship
+		zoxide
+		eza
+		bat
+		tlrc
+		fzf
+		fd
+		ripgrep
+		pdfgrep
+		rdfind
+		fastfetch
+		msedit
+		neovim
+		duf
+		gping
+		btop
+
+		yt-dlp
+		ffmpeg
+
+		go
+		jenv
+		swiftformat
+		swiftlint
+		shfmt
+		shellcheck
+	)
+
+	brew install "${packages[@]}"
+}
+
+homebrew_fonts() {
+	brew install --cask font-lilex-nerd-font
+}

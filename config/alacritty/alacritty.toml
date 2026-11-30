@@ -1,0 +1,122 @@
+# Theme
+
+[colors.primary]
+background = "#101215"
+foreground = "#bbbec3"
+dim_foreground = "#727579"
+bright_foreground = "#dbdee3"
+
+[colors.normal]
+black = "#101215"
+red = "#f08e8e"
+green = "#83ca85"
+yellow = "#b4d37b"
+blue = "#81aefa"
+magenta = "#ba9cef"
+cyan = "#3dc6b1"
+white = "#bbbec3"
+
+[colors.bright]
+black = "#727579"
+red = "#f08e8e"
+green = "#83ca85"
+yellow = "#b4d37b"
+blue = "#81aefa"
+magenta = "#ba9cef"
+cyan = "#3dc6b1"
+white = "#dbdee3"
+
+[colors.dim]
+black = "#101215"
+red = "#f08e8e"
+green = "#83ca85"
+yellow = "#b4d37b"
+blue = "#81aefa"
+magenta = "#ba9cef"
+cyan = "#3dc6b1"
+white = "#bbbec3"
+
+[colors.cursor]
+text = "CellForeground"
+cursor = "#81aefa"
+
+[colors.vi_mode_cursor]
+text = "CellForeground"
+cursor = "#ba9cef"
+
+[colors.selection]
+text = "CellForeground"
+cursor = "#32415a"
+
+[colors.search.matches]
+foreground = "CellForeground"
+background = "#81aefa"
+
+[colors.search.focused_match]
+foreground = "CellForeground"
+background = "#3dc6b1"
+
+[colors.footer_bar]
+foreground = "#bbbec3"
+background = "#21242a"
+
+[colors.hints.start]
+foreground = "CellForeground"
+background = "#b4d37b"
+
+[colors.hints.end]
+foreground = "CellForeground"
+background = "#eaa55e"
+
+# Configuration
+
+[general]
+import = [
+	"~/.config/alacritty/local.toml",
+]
+
+[cursor]
+unfocused_hollow = false
+
+[cursor.style]
+shape = "Underline"
+blinking = "Never"
+
+[font]
+size = 14.0
+
+[font.normal]
+family = "Lilex Nerd Font"
+style = "Medium"
+
+[font.italic]
+family = "Lilex Nerd Font"
+style = "Medium Italic"
+
+[font.bold]
+family = "Lilex Nerd Font"
+style = "Bold"
+
+[font.bold_italic]
+family = "Lilex Nerd Font"
+style = "Bold Italic"
+
+[font.offset]
+x = 0
+y = 0
+
+[window]
+dynamic_padding = true
+resize_increments = true
+decorations_theme_variant = "Dark"
+title = ""
+dynamic_title = true
+option_as_alt = "Both"
+
+[window.dimensions]
+columns = 150
+lines = 30
+
+[window.padding]
+x = 0
+y = 0

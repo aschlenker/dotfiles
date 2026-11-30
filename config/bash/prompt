@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+
+if [[ -n "${CONTAINER_ID}" ]]; then
+	red="\033[0;31m"
+	blue="\033[1;34m"
+	green="\033[0;32m"
+	yellow="\033[01;33m"
+
+	clear="\033[0m"
+
+	PROMPT_DIRTRIM=3
+	PS1="${red}${SHELL}${clear} ${blue}\w${clear}\n${yellow}${clear}  ${green}\u@${CONTAINER_ID}  ${clear}"
+fi
+
+alias ..="cd .."
+alias ..2="cd ../.."
+alias ..3="cd ../../.."
+alias ..4="cd ../../../.."
+alias ..5="cd ../../../../.."
+alias ..6="cd ../../../../../.."
+alias ..7="cd ../../../../../../.."
+alias ..8="cd ../../../../../../../.."
+alias ..9="cd ../../../../../../../../.."
+
+# Detect the ls implementation: GNU coreutils or BusyBox?
+ls_impl=""
+if ls --color=always --time-style=long-iso --sort=name --group-directories-first -d . >/dev/null 2>&1; then
+	ls_impl="gnu"
+elif ls --color=always -F -lh -d . >/dev/null 2>&1; then
+	ls_impl="busybox"
+fi
+
+# eza aliases with no accurate ls equivalent
+alias lt="echo 'unavailable: ls has no tree view' >&2"
+alias llt="echo 'unavailable: ls cannot sort by file type' >&2"
+alias lat="echo 'unavailable: ls cannot sort by file type' >&2"
+alias lx="echo 'unavailable: ls cannot show extended details' >&2"
+
+# eza aliases from the zsh config
+if [[ "${ls_impl}" == "gnu" ]]; then
+	alias ls="ls --color=always"                                                                  # show regular ls
+	alias ll="ls -lhF --color=always --time-style=long-iso --sort=name --group-directories-first" # show list, sorted by name
+	alias llm="ls -lhFr --color=always --time-style=long-iso --sort=time"                         # show list, sorted by modified date (oldest first, like eza)
+	alias lls="ls -lhFr --color=always --time-style=long-iso --sort=size"                         # show list, sorted by size (smallest first, like eza)
+
+	alias la="ls -lahF --color=always --time-style=long-iso --sort=name --group-directories-first" # show list, including hidden files, sorted by name
+	alias lam="ls -lahFr --color=always --time-style=long-iso --sort=time"                         # show list, including hidden files, sorted by modified date
+	alias las="ls -lahFr --color=always --time-style=long-iso --sort=size"                         # show list, including hidden files, sorted by size
+elif [[ "${ls_impl}" == "busybox" ]]; then
+	alias ls="ls --color=always"         # show regular ls
+	alias ll="ls -lhF --color=always"    # show list, sorted by name
+	alias llm="ls -lhFr --color=always"  # show list, sorted by modified date (oldest first, like eza)
+	alias lls="ls -lhFrS --color=always" # show list, sorted by size (smallest first, like eza)
+
+	alias la="ls -lahF --color=always"    # show list, including hidden files, sorted by name
+	alias lam="ls -lahFr --color=always"  # show list, including hidden files, sorted by modified date
+	alias las="ls -lahFrS --color=always" # show list, including hidden files, sorted by size
+fi
+
+unset ls_impl
