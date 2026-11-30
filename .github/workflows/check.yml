@@ -1,0 +1,36 @@
+name: Check
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    check:
+        name: Check
+        runs-on: ubuntu-26.04
+        steps:
+            - name: Check out code
+              uses: actions/checkout@v7.0.1
+
+            - name: Check formatting with Prettier
+              run: npx --yes prettier@3.10.1 --check .
+
+            - name: Set up shfmt
+              uses: mfinelli/setup-shfmt@v4.0.1
+              with:
+                  shfmt-version: 3.14.1
+
+            - name: Check shell formatting
+              run: shfmt -l -d includes/* bootstrap config/zsh/.solanum config/zsh/.zshrc config/bash/*
+
+            - name: Run ShellCheck
+              run: shellcheck -x -s bash -o all includes/* bootstrap config/zsh/.* config/bash/*
