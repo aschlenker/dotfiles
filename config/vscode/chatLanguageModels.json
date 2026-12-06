@@ -1,7 +1,25 @@
 [
 	{
-		"name": "Gibson",
+		"name": "Gibson Ollama",
 		"vendor": "ollama-models",
 		"url": "http://192.168.1.69:11434"
+	},
+	{
+		"name": "Gibson Unsloth",
+		"vendor": "customendpoint",
+		"models": [
+			{
+				"id": "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+				"name": "Qwen4 35B A3B",
+				"url": "http://192.168.1.69:8888/v1/chat/completions",
+				"apiType": "chat-completions",
+				"toolCalling": true,
+				"vision": true,
+				"thinking": true,
+				"contextWindow": 65536,
+				"maxInputTokens": 49152,
+				"maxOutputTokens": 16384
+			}
+		]
 	}
 ]
