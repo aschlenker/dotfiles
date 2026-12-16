@@ -225,7 +225,7 @@ bootstrap_git() {
 
 	if [[ "${is_bazzite}" = true || "${is_fedora}" = true ]]; then
 		log_h2 "Setting up git credential helpers"
-		git config --global --unset-all credential.helper
+		git config --global --unset-all credential.helper || true
 		git config --global --add credential.helper "cache --timeout 21600" # six hours
 		git config --global --add credential.helper /usr/libexec/git-core/git-credential-libsecret
 		git config --global --add credential.helper oauth
