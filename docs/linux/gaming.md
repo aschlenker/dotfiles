@@ -21,3 +21,12 @@ The `--cursor-scale-height` option isn't well documented. If you want a cursor t
 # Example
 gamescope -w 800 -h 600 -W 3840 -H 2160 -f --cursor-scale-height 1080 -- command
 ```
+
+## Games
+
+### The Sims Legacy Collection
+
+Add the following mods:
+
+- [Reticulayer](https://github.com/lotharsm/reticulayer)
+- [The Sims Seasons](https://simseasons.com/index.html)
