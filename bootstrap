@@ -124,6 +124,8 @@ run_category() (
 	set -Eeo pipefail
 	trap 'log_error "Command failed (status ${?}): ${BASH_COMMAND}"' ERR
 
+	ensure_xcode_cli_tools
+
 	local category
 	for category in "$@"; do
 		"${category}"
@@ -188,29 +190,11 @@ create_symlink() {
 	ln -s "${origin}" "${target}"
 }
 
-conda_sourced=false
-
-source_conda() {
-	local conda_sh="${HOME}/.miniconda/etc/profile.d/conda.sh"
-
-	if [[ "${conda_sourced}" = true ]]; then
-		return 0
+ensure_xcode_cli_tools() {
+	if [[ "${is_macos}" == true ]] && ! xcode-select -p >/dev/null 2>&1; then
+		log_error "Xcode Command Line Tools missing. Run: xcode-select --install"
+		exit 1
 	fi
-
-	if [[ ! -s "${conda_sh}" ]]; then
-		return 0
-	fi
-
-	log_h3 "Sourcing Miniconda environment"
-	# shellcheck source=/dev/null
-	. "${conda_sh}"
-	conda_sourced=true
-}
-
-conda_available() {
-	local conda_exe="${HOME}/.miniconda/bin/conda"
-
-	[[ -x "${conda_exe}" ]] && "${conda_exe}" --version >/dev/null 2>&1
 }
 
 bootstrap_git() {
@@ -248,9 +232,16 @@ bootstrap_managers() {
 	fi
 
 	if [[ "${is_macos}" = true ]]; then
+		if [[ -x /opt/homebrew/bin/brew ]]; then
+			eval "$(/opt/homebrew/bin/brew shellenv)"
+		fi
+
 		if ! command -v brew >/dev/null 2>&1; then
 			log_h2 "Installing Homebrew"
 			/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+			if [[ -x /opt/homebrew/bin/brew ]]; then
+				eval "$(/opt/homebrew/bin/brew shellenv)"
+			fi
 		fi
 
 		if command -v brew >/dev/null 2>&1; then
@@ -262,52 +253,6 @@ bootstrap_managers() {
 	if [[ ! -s "${HOME}/.nvm/nvm.sh" ]]; then
 		log_h2 "Installing Node Version Manager"
 		PROFILE=/dev/null bash -e -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash'
-	fi
-
-	source_conda
-
-	# shellcheck disable=SC2310
-	if ! conda_available; then
-		log_h2 "Installing Miniconda"
-
-		local platform
-		platform="$(uname -s):$(uname -m)"
-		local miniconda_url=""
-		case "${platform}" in
-		Linux:x86_64)
-			miniconda_url="https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh"
-			;;
-		Linux:aarch64 | Linux:arm64)
-			miniconda_url="https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh"
-			;;
-		Darwin:x86_64)
-			miniconda_url="https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh"
-			;;
-		Darwin:arm64)
-			miniconda_url="https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh"
-			;;
-		*)
-			log_warn "Unsupported platform for Miniconda: ${platform}"
-			;;
-		esac
-
-		if [[ -n "${miniconda_url}" ]]; then
-			local miniconda_installer="${HOME}/miniconda.sh"
-			curl --fail --location "${miniconda_url}" --output "${miniconda_installer}"
-			bash "${miniconda_installer}" -u -b -p "${HOME}/.miniconda"
-			rm -f "${miniconda_installer}"
-		fi
-
-		source_conda
-	fi
-
-	# shellcheck disable=SC2310
-	if conda_available; then
-		log_h2 "Configuring Miniconda"
-		conda config --set changeps1 false
-
-		log_h2 "Updating Miniconda"
-		conda update --all -y || log_warn "Miniconda update failed."
 	fi
 
 	if ! command -v rustup >/dev/null 2>&1; then
