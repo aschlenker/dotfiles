@@ -138,10 +138,6 @@ if [[ -s "${NVM_DIR}/nvm.sh" ]] && \. "${NVM_DIR}/nvm.sh"; then
 	load-nvmrc
 fi
 
-### Miniconda
-# shellcheck source=/dev/null
-[[ -s "${HOME}/.miniconda/etc/profile.d/conda.sh" ]] && \. "${HOME}/.miniconda/etc/profile.d/conda.sh"
-
 ### RustUp
 # shellcheck source=/dev/null
 [[ -s "${HOME}/.cargo/env" ]] && source "${HOME}/.cargo/env"

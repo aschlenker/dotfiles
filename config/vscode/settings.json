@@ -67,7 +67,7 @@
 	"terminal.integrated.tabs.title": "${sequence}",
 	"terminal.integrated.defaultProfile.linux": "zsh",
 	"terminal.integrated.enablePersistentSessions": false,
-	"terminal.external.osxExec": "iTerm.app",
+	"terminal.external.osxExec": "Alacritty.app",
 	"terminal.external.linuxExec": "konsole",
 
 	// Clipboard
