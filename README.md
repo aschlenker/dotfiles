@@ -14,7 +14,7 @@ Install GUI apps manually before running `./bootstrap`:
 
 - Alacritty
 - Visual Studio Code
-	- Open the Command Palette (`Cmd+Shift+P`) and run `Shell Command: Install 'code' command in PATH`
+    - Open the Command Palette (`Cmd+Shift+P`) and run `Shell Command: Install 'code' command in PATH`
 
 ### Hostname
 
