@@ -25,7 +25,7 @@ jobs:
               run: npx --yes prettier@3.10.1 --check .
 
             - name: Set up shfmt
-              uses: mfinelli/setup-shfmt@v4.0.1
+              uses: mfinelli/setup-shfmt@v5.0.0
               with:
                   shfmt-version: 3.14.1
 
