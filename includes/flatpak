@@ -2,9 +2,15 @@
 
 flatpak_install() {
 	flatpak install --noninteractive --assumeyes flathub io.missioncenter.MissionCenter
+	flatpak install --noninteractive --assumeyes flathub com.leinardi.Cautes
+
+	flatpak install --noninteractive --assumeyes flathub it.mijorus.gearlever
+	flatpak install --noninteractive --assumeyes flathub com.ranfdev.DistroShelf
+	flatpak install --noninteractive --assumeyes flathub com.github.marhkb.Pods
+
 	flatpak install --noninteractive --assumeyes flathub app.drey.Warp
 
-	if [[ "${XDG_CURRENT_DESKTOP:-}" = *KDE* ]]; then
+	if [[ "${XDG_CURRENT_DESKTOP:-}" == *KDE* ]]; then
 		flatpak install --noninteractive --assumeyes flathub org.gnome.Loupe
 		flatpak install --noninteractive --assumeyes flathub org.gnome.Calculator
 
