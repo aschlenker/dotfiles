@@ -16,10 +16,10 @@ case $(uname -s) in
 Linux)
 	is_linux=true
 
-	if [[ "${XDG_CURRENT_DESKTOP:-}" = *KDE* ]]; then
+	if [[ "${XDG_CURRENT_DESKTOP:-}" == *KDE* ]]; then
 		is_kde=true
 	fi
-	if [[ "${XDG_CURRENT_DESKTOP:-}" = *GNOME* ]]; then
+	if [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]; then
 		is_gnome=true
 	fi
 	;;
@@ -94,12 +94,12 @@ add-zsh-hook preexec _preexec_title
 ########################################
 
 ### Homebrew
-if [[ "${is_linux}" = true ]]; then
+if [[ "${is_linux}" == true ]]; then
 	if [[ -s /home/linuxbrew/.linuxbrew/bin/brew ]]; then
 		eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 	fi
 fi
-if [[ "${is_macos}" = true ]]; then
+if [[ "${is_macos}" == true ]]; then
 	if [[ -s /opt/homebrew/bin/brew ]]; then
 		eval "$(/opt/homebrew/bin/brew shellenv)"
 	fi
@@ -123,7 +123,7 @@ if [[ -s "${NVM_DIR}/nvm.sh" ]] && \. "${NVM_DIR}/nvm.sh"; then
 			local nvmrc_node_version
 			nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
 
-			if [[ "${nvmrc_node_version}" = "N/A" ]]; then
+			if [[ "${nvmrc_node_version}" == "N/A" ]]; then
 				nvm install
 			elif [[ "${nvmrc_node_version}" != "$(nvm version)" ]]; then
 				nvm use
@@ -222,7 +222,7 @@ bindkey -M menuselect "k" vi-up-line-or-history
 
 bindkey -M menuselect "^[" send-break # escape
 
-if [[ "${is_linux}" = true ]]; then
+if [[ "${is_linux}" == true ]]; then
 	fpath+=(/usr/share/zsh/site-functions)
 fi
 
@@ -279,11 +279,11 @@ export PATH="${HOME}/.local/bin:${PATH}"
 export PATH="${HOME}/.jenv/bin:${PATH}"
 export PATH="${HOME}/.opencode/bin:${PATH}"
 
-if [[ "${is_macos}" = true ]]; then
+if [[ "${is_macos}" == true ]]; then
 	export PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin:${PATH}"
 fi
 
-if [[ "${is_linux}" = true ]]; then
+if [[ "${is_linux}" == true ]]; then
 	if [[ -d "${HOME}/.wvm/bin" ]]; then
 		export PATH="${HOME}/.wvm/bin:${PATH}"
 	fi
@@ -371,10 +371,10 @@ dotcleaner() {
 		[Yy]*)
 			find . -type f -name '.DS_Store' -delete -print
 
-			if [[ "${is_linux}" = true ]]; then
+			if [[ "${is_linux}" == true ]]; then
 				find . -type f -name '._*' -delete -print
 			fi
-			if [[ "${is_macos}" = true ]]; then
+			if [[ "${is_macos}" == true ]]; then
 				dot_clean -m -v .
 			fi
 			break
@@ -385,7 +385,7 @@ dotcleaner() {
 	done
 }
 
-if [[ "${is_linux}" = true ]]; then
+if [[ "${is_linux}" == true ]]; then
 	# Remove Steam app entries from the desktop app menu, confirming each one
 	# Usage: steamcleaner
 	steamcleaner() {
@@ -404,10 +404,10 @@ if [[ "${is_linux}" = true ]]; then
 					esac
 				done
 
-				if [[ "${is_kde}" = true ]]; then
+				if [[ "${is_kde}" == true ]]; then
 					kbuildsycoca6
 				fi
-				if [[ "${is_gnome}" = true ]]; then
+				if [[ "${is_gnome}" == true ]]; then
 					update-desktop-database "${HOME}/.local/share/applications/"
 				fi
 			fi
@@ -432,10 +432,10 @@ if [[ "${is_linux}" = true ]]; then
 					esac
 				done
 
-				if [[ "${is_kde}" = true ]]; then
+				if [[ "${is_kde}" == true ]]; then
 					kbuildsycoca6
 				fi
-				if [[ "${is_gnome}" = true ]]; then
+				if [[ "${is_gnome}" == true ]]; then
 					update-desktop-database "${HOME}/.local/share/applications/"
 				fi
 			done
@@ -451,7 +451,7 @@ if [[ "${is_linux}" = true ]]; then
 	}
 fi
 
-if [[ "${is_gnome}" = true ]]; then
+if [[ "${is_gnome}" == true ]]; then
 	# Categorize the GNOME app grid into folders
 	# Usage: sortapps
 	# https://github.com/7up4/gnome-app-grid-categorizer
@@ -514,7 +514,7 @@ if [[ "${is_gnome}" = true ]]; then
 	}
 fi
 
-if [[ "${is_macos}" = true ]]; then
+if [[ "${is_macos}" == true ]]; then
 	# Check whether Spotlight is indexing (counts running mdworker processes)
 	# Usage: spotlightstatus
 	spotlightstatus() {
@@ -660,13 +660,13 @@ alias gitignore='cp "${HOME}/.config/templates/.gitignore" .'
 
 alias reload='source "${HOME}/.zshrc"'
 
-if [[ "${is_macos}" = true ]]; then
+if [[ "${is_macos}" == true ]]; then
 	alias icloudactivity="brctl log -w --shorten --local-timezone --dark-mode"
 	alias hidefile="chflags hidden"
 	alias unhidefile="chflags nohidden"
 fi
 
-if [[ "${is_linux}" = true ]]; then
+if [[ "${is_linux}" == true ]]; then
 	alias gitte="flatpak run de.wwwtech.gitte"
 fi
 
@@ -682,14 +682,14 @@ if command -v starship >/dev/null 2>&1; then
 	eval "$(starship init zsh)"
 fi
 
-if [[ "${is_linux}" = true ]]; then
+if [[ "${is_linux}" == true ]]; then
 	if [[ -s /etc/profile.d/vte.sh ]]; then
 		# shellcheck source=/dev/null
 		source /etc/profile.d/vte.sh
 	fi
 fi
 
-if [[ "${is_macos}" = true ]]; then
+if [[ "${is_macos}" == true ]]; then
 	if [[ -s "${HOME}/.iterm2.zsh" ]]; then
 		# shellcheck source=/dev/null
 		source ~/.iterm2.zsh

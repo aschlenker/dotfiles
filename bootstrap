@@ -161,7 +161,7 @@ create_symlink() {
 	local origin="${root}/config/$1"
 	local target="${HOME}/$2"
 
-	if [[ -L "${target}" ]] && [[ "$(readlink "${target}")" = "${origin}" ]]; then
+	if [[ -L "${target}" ]] && [[ "$(readlink "${target}")" == "${origin}" ]]; then
 		log_info "Symlink for ${target} is already up to date."
 		return 0
 	fi
@@ -207,7 +207,7 @@ bootstrap_git() {
 
 	git config --global core.editor "code -w"
 
-	if [[ "${is_bazzite}" = true || "${is_fedora}" = true ]]; then
+	if [[ "${is_bazzite}" == true || "${is_fedora}" == true ]]; then
 		log_h2 "Setting up git credential helpers"
 		git config --global --unset-all credential.helper || true
 		git config --global --add credential.helper "cache --timeout 21600" # six hours
@@ -231,7 +231,7 @@ bootstrap_managers() {
 		cd "${original_pwd}"
 	fi
 
-	if [[ "${is_macos}" = true ]]; then
+	if [[ "${is_macos}" == true ]]; then
 		if [[ -x /opt/homebrew/bin/brew ]]; then
 			eval "$(/opt/homebrew/bin/brew shellenv)"
 		fi
@@ -275,7 +275,7 @@ bootstrap_dotfiles() {
 	create_symlink zsh/.solanum .solanum
 	create_symlink zsh/.zshrc .zshrc
 
-	if [[ "${is_linux}" = true ]]; then
+	if [[ "${is_linux}" == true ]]; then
 		log_h2 "Configuring Bash"
 		mkdir -p "${HOME}/.bashrc.d/"
 		create_symlink bash/prompt .bashrc.d/prompt
@@ -307,7 +307,7 @@ bootstrap_dotfiles() {
 	fi
 
 	log_h2 "Configuring VSCode"
-	if [[ "${is_linux}" = true ]]; then
+	if [[ "${is_linux}" == true ]]; then
 		mkdir -p "${HOME}/.config/Code/User/"
 		create_symlink vscode/settings.json .config/Code/User/settings.json
 		create_symlink vscode/keybindings.json .config/Code/User/keybindings.json
@@ -315,7 +315,7 @@ bootstrap_dotfiles() {
 		create_symlink vscode/css/pretty-ts-errors-hack.css .config/pretty-ts-errors-hack.css
 		create_symlink vscode/css/pretty-ts-errors-solanum.css .config/pretty-ts-errors-solanum.css
 	fi
-	if [[ "${is_macos}" = true ]]; then
+	if [[ "${is_macos}" == true ]]; then
 		mkdir -p "${HOME}/Library/Application Support/Code/User/"
 		create_symlink vscode/settings.json "Library/Application Support/Code/User/settings.json"
 		create_symlink vscode/keybindings.json "Library/Application Support/Code/User/keybindings.json"
@@ -328,7 +328,7 @@ bootstrap_dotfiles() {
 bootstrap_tools() {
 	log_h1 "Bootstrap tools"
 
-	if [[ "${is_macos}" = true ]]; then
+	if [[ "${is_macos}" == true ]]; then
 		if command -v curl >/dev/null 2>&1; then
 			log_h2 "Installing iTerm2 shell integration"
 
@@ -351,7 +351,7 @@ bootstrap_tools() {
 		fi
 	fi
 
-	if [[ "${is_linux}" = true ]] && [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+	if [[ "${is_linux}" == true ]] && [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
 		log_h2 "Sourcing Homebrew environment"
 		eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 	fi
@@ -385,7 +385,7 @@ install_flatpaks() {
 bootstrap_apps() {
 	log_h1 "Bootstrap apps"
 
-	if [[ "${is_bazzite}" = true ]]; then
+	if [[ "${is_bazzite}" == true ]]; then
 		require_command sudo dnf flatpak rpm-ostree
 
 		add_enpass_repository
@@ -396,7 +396,7 @@ bootstrap_apps() {
 		install_flatpaks
 	fi
 
-	if [[ "${is_fedora}" = true ]]; then
+	if [[ "${is_fedora}" == true ]]; then
 		require_command sudo dnf flatpak
 
 		add_enpass_repository
